@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahrten & Verbrauchstracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="layout-column">
+            <div class="card settings-card">
+                <h2>Fahrzeug & Spritpreis</h2>
+                <div class="form-group">
+                    <label for="input-verbrauch" class="label" style="font-size: 0.85rem; margin-bottom: 2px;">Verbrauch (l / 100km):</label>
+                    <input type="number" id="input-verbrauch" class="input-field" value="3.0" step="0.1">
+                    
+                    <label for="input-preis" class="label" style="font-size: 0.85rem; margin-bottom: 2px; margin-top: 5px;">Benzinpreis (€ / Liter):</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="number" id="input-preis" class="input-field" value="1.98" step="0.01">
+                        <button id="btn-fetch-preis" class="btn-submit" style="width: auto; background-color: #3b82f6; padding: 0 15px;" title="Preise für Schleiz/Gefell laden">🔄</button>
+                    </div>
+                    <small id="preis-status" style="color: #94a3b8; font-size: 0.8rem; margin-top: 2px;">Nutzt Standardpreis</small>
+
+                    <label for="input-oel-preis" class="label" style="font-size: 0.85rem; margin-bottom: 2px; margin-top: 10px;">Ölpreis (€ / Liter):</label>
+                    <input type="number" id="input-oel-preis" class="input-field" value="12.00" step="0.10">
+
+                    <label for="input-tank-groesse" class="label" style="font-size: 0.85rem; margin-bottom: 2px; margin-top: 10px;">Tankinhalt Gesamt (Liter):</label>
+                    <input type="number" id="input-tank-groesse" class="input-field" value="8.7" step="0.1">
+                </div>
+            </div>
+
+            <div class="card stats-card">
+                <h2>Tankanzeige</h2>
+                <div class="stat-row">
+                    <span class="label">Aktueller Inhalt:</span>
+                    <span class="value" id="tank-aktuell" style="color: #3b82f6;">8.70 l</span>
+                </div>
+                <div class="tank-bar-container">
+                    <div id="tank-bar-fill" class="tank-bar-fill"></div>
+                </div>
+                <button id="btn-vollgetankt" class="btn-submit" style="background-color: #3b82f6; margin-top: 12px;">Vollgetankt! ⛽</button>
+            </div>
+        </div>
+
+        <div class="layout-column" style="width: 600px">
+            <div class="card">
+                <h2>Neues Ziel anlegen</h2>
+                <div class="form-group">
+                    <input type="text" id="neues-ziel-name" class="input-field" placeholder="Name (z.B. Schule)">
+                    <input type="number" id="neues-ziel-km" class="input-field" placeholder="Strecke in km (z.B. 8)">
+                </div>
+                <button id="btn-ziel-speichern" class="btn-submit btn-green" style="margin-top: 10px;">Ziel speichern</button>
+            </div>
+
+            <div class="card">
+                <h2>Fahrt auswählen</h2>
+                <div id="fahrten-liste" class="fahrten-grid"></div>
+            </div>
+        </div>
+
+        <div class="layout-column">
+            <div class="card stats-card today">
+                <h2>Heute</h2>
+                <div class="stat-row">
+                    <span class="label">Benzin:</span>
+                    <span class="value" id="heute-benzin">0,00 l</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Öl:</span>
+                    <span class="value" id="heute-oel">0,0 ml</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-row total-row">
+                    <span class="label">Kosten:</span>
+                    <span class="value" id="heute-kosten">0,00 €</span>
+                </div>
+                
+                <div class="stat-divider" style="margin-top: 15px;"></div>
+                <h3 style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Fahrten von heute:</h3>
+                <div id="heute-fahrten-verlauf" class="fahrten-grid"></div>
+            </div>
+
+            <div class="card stats-card total">
+                <h2>Gesamt</h2>
+                <div class="stat-row">
+                    <span class="label">Strecke:</span>
+                    <span class="value" id="gesamt-strecke">0 km</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Benzin:</span>
+                    <span class="value" id="gesamt-benzin">0,00 l</span>
+                </div>
+                <div class="stat-row">
+                    <span class="label">Öl:</span>
+                    <span class="value" id="gesamt-oel">0,0 ml</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-row total-row">
+                    <span class="label">Kosten:</span>
+                    <span class="value" id="gesamt-kosten">0,00 €</span>
+                </div>
+                <button id="btn-gesamt-reset" class="btn-submit" style="background-color: #b91c1c; margin-top: 15px; padding: 8px; font-size: 0.9rem;">Gesamtstatistik zurücksetzen ⚠️</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
